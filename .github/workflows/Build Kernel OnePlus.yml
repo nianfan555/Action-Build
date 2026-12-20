@@ -1172,6 +1172,27 @@ jobs:
             kcfg_set "CONFIG_NETFILTER_XT_MATCH_RECENT=y"
           fi
 
+          # Docker on Android: cgroup v2 controllers + nftables + bridge netfilter
+          if [ "${{ github.event.inputs.DROID_SPACES }}" = "true" ]; then
+            kcfg_set "CONFIG_CGROUP_PIDS=y"
+            kcfg_set "CONFIG_CGROUP_DEVICE=y"
+            kcfg_set "CONFIG_NF_TABLES=y"
+            kcfg_set "CONFIG_NF_TABLES_INET=y"
+            kcfg_set "CONFIG_NF_TABLES_NETDEV=y"
+            kcfg_set "CONFIG_NFT_CT=y"
+            kcfg_set "CONFIG_NFT_NAT=y"
+            kcfg_set "CONFIG_NFT_MASQ=y"
+            kcfg_set "CONFIG_NFT_REDIR=y"
+            kcfg_set "CONFIG_NFT_REJECT=y"
+            kcfg_set "CONFIG_NFT_REJECT_INET=y"
+            kcfg_set "CONFIG_NFT_LIMIT=y"
+            kcfg_set "CONFIG_NFT_LOG=y"
+            kcfg_set "CONFIG_NFT_COMPAT=y"
+            kcfg_set "CONFIG_NFT_HASH=y"
+            kcfg_set "CONFIG_BRIDGE_NETFILTER=y"
+            kcfg_set "CONFIG_NETFILTER_XT_MATCH_PHYSDEV=y"
+          fi
+
           # IPSET & IPv6_NAT & TTL配置*
           if [ "${{ github.event.inputs.NETFILTER }}" = "true" ]; then
             if [[ "$KERNEL_VERSION" != "6.12" && "${CPU}" != mt* ]]; then
